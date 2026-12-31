@@ -4,8 +4,11 @@ ARG NODE_VERSION=24.11.0
 
 FROM node:${NODE_VERSION}-alpine 
 
-ENV NODE_ENV=production
+ENV NODE_ENV=production \
+    APP_NAME='Task Manager' \
+    APP_PORT=8080 
 
+ 
 
 WORKDIR /usr/src/app
 
@@ -18,6 +21,6 @@ USER node
 
 COPY --chown=node:node . .
 
-EXPOSE 8080
+EXPOSE  8080
 
 ENTRYPOINT ["node", "server.js"]
