@@ -4,12 +4,6 @@ ARG NODE_VERSION=24.11.0
 
 FROM node:${NODE_VERSION}-alpine 
 
-ENV NODE_ENV=production \
-    APP_NAME='Task Manager' \
-    APP_PORT=8080 
-
- 
-
 WORKDIR /usr/src/app
 
 RUN --mount=type=bind,source=package.json,target=package.json \
